@@ -1,4 +1,4 @@
-const CACHE_NAME = "command-hub-v8";
+const CACHE_NAME = "command-hub-v9";
 const SHELL_ASSETS = ["./", "./index.html", "./vault.html", "./research.html", "./mesh.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
