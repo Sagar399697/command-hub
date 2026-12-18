@@ -1929,8 +1929,17 @@
     }
 
     function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+      const a = String.fromCharCode(38);
+      const map = {
+        [a]: a + "amp;",
+        "<": a + "lt;",
+        ">": a + "gt;",
+        '"': a + "quot;",
+        "'": a + "#39;"
+      };
+      return String(s || "").replace(/[&<>"']/g, c => map[c]);
     }
+
 
     function escAttr(s) {
       return esc(s).replace(/javascript:/gi, "");
