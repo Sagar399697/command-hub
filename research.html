@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0C1116">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Forensic Desk · Command Hub</title>
+  <title>Forensic Desk · V5 Command Hub</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,12 +26,21 @@
       --paper-edge: #DDD4C2;
       --paper-ink: #161614;
       --paper-muted: #5C574D;
+
+      /* Distinct semantic lane accents */
       --amber: #DFA446;
       --amber-dim: rgba(223, 164, 70, 0.14);
       --mint: #52D69B;
       --mint-dim: rgba(82, 214, 155, 0.14);
       --ox: #D6493B;
       --ox-dim: rgba(214, 73, 59, 0.14);
+      --violet: #A78BFA;
+      --violet-dim: rgba(167, 139, 250, 0.14);
+      --sky: #5BB8F5;
+      --sky-dim: rgba(91, 184, 245, 0.14);
+      --sand: #E6D3B3;
+      --sand-dim: rgba(230, 211, 179, 0.13);
+
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -52,8 +61,8 @@
 
     body {
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(223, 164, 70, 0.05), transparent 42%),
-        radial-gradient(circle at 85% 10%, rgba(82, 214, 155, 0.04), transparent 40%);
+        radial-gradient(circle at 12% 0%, rgba(167, 139, 250, 0.055), transparent 40%),
+        radial-gradient(circle at 86% 8%, rgba(82, 214, 155, 0.045), transparent 42%);
     }
 
     .hidden { display: none !important; }
@@ -77,11 +86,7 @@
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .brand-title { display: flex; flex-direction: column; min-width: 0; }
     .brand-title h1 {
       margin: 0;
       font-size: 14px;
@@ -128,13 +133,11 @@
 
     /* Container */
     .shell {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 14px 12px calc(36px + var(--safe-bottom));
     }
-    .shell.has-dock {
-      padding-bottom: calc(96px + var(--safe-bottom));
-    }
+    .shell.has-dock { padding-bottom: calc(96px + var(--safe-bottom)); }
 
     /* Panels & Form Elements */
     .panel {
@@ -156,6 +159,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     label.field-label {
@@ -168,7 +172,7 @@
       margin: 12px 0 5px;
     }
 
-    input[type="text"], input[type="url"], input[type="password"], textarea, select {
+    input[type="text"], input[type="url"], input[type="password"], input[type="search"], textarea, select {
       width: 100%;
       padding: 11px 12px;
       background: var(--bg);
@@ -210,9 +214,11 @@
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--amber); color: #0C1116; border-color: var(--amber); }
     .btn-mint { background: var(--mint); color: #08120D; border-color: var(--mint); }
+    .btn-violet { background: var(--violet); color: #0F0A1A; border-color: var(--violet); }
+    .btn-sky { background: var(--sky-dim); color: var(--sky); border-color: rgba(91, 184, 245, 0.4); }
     .btn-ox { background: var(--ox-dim); color: #FF8C80; border-color: rgba(214, 73, 59, 0.45); }
     .btn-ox-solid { background: var(--ox); color: #FFF; border-color: var(--ox); }
-    .btn-sm { min-height: 36px; padding: 7px 11px; font-size: 12px; flex: 0 0 auto; min-width: auto; }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 11.5px; flex: 0 0 auto; min-width: auto; }
 
     /* Pills & Badges */
     .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -232,6 +238,40 @@
     .tag-amber { background: var(--amber-dim); border-color: rgba(223, 164, 70, 0.35); color: var(--amber); }
     .tag-mint { background: var(--mint-dim); border-color: rgba(82, 214, 155, 0.35); color: var(--mint); }
     .tag-ox { background: var(--ox-dim); border-color: rgba(214, 73, 59, 0.35); color: #FF8E82; }
+    .tag-violet { background: var(--violet-dim); border-color: rgba(167, 139, 250, 0.42); color: var(--violet); }
+    .tag-sky { background: var(--sky-dim); border-color: rgba(91, 184, 245, 0.38); color: var(--sky); }
+    .tag-sand { background: var(--sand-dim); border-color: rgba(230, 211, 179, 0.35); color: var(--sand); }
+
+    /* Queue Stats & Search */
+    .queue-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-k { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-v { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--ink); }
+
+    .search-bar-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .search-bar-row input {
+      padding: 9px 12px;
+      font-size: 13.5px;
+      background: var(--surface);
+    }
 
     /* Filter Tabs (Queue View) */
     .filter-strip {
@@ -239,7 +279,7 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
     .filter-strip::-webkit-scrollbar { display: none; }
@@ -276,11 +316,7 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .prefix-chip.active {
-      border-color: var(--amber);
-      color: var(--amber);
-      background: var(--amber-dim);
-    }
+    .prefix-chip.active { border-color: var(--amber); color: var(--amber); background: var(--amber-dim); }
 
     /* Queue Case Card */
     .case-card {
@@ -297,12 +333,7 @@
     .case-card.decision-rejected { border-left: 3px solid var(--ox); opacity: 0.72; }
     .case-card.decision-pending { border-left: 3px solid var(--amber); }
 
-    .case-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .case-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .case-title {
       font-family: var(--font-serif);
       font-size: 22px;
@@ -311,11 +342,16 @@
       margin: 7px 0 6px;
       letter-spacing: 0.005em;
     }
-    .case-title.general {
-      font-family: var(--font-sans);
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.35;
+    .case-title.general { font-family: var(--font-sans); font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+    .case-angle {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--body);
+      background: rgba(167, 139, 250, 0.07);
+      border-left: 2px solid var(--violet);
+      padding: 6px 9px;
+      border-radius: 0 6px 6px 0;
+      margin: 6px 0 8px;
     }
     .case-meta {
       font-family: var(--font-mono);
@@ -384,19 +420,49 @@
       cursor: pointer;
       transition: background 0.14s ease, color 0.14s ease;
     }
-    .tab-btn.active {
-      background: var(--ink);
-      color: var(--bg);
+    .tab-btn.active { background: var(--ink); color: var(--bg); }
+
+    /* Format Scope Verdict Banner (Short vs Long) */
+    .format-card {
+      border-radius: 11px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .format-card.long {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(18, 25, 32, 0.95));
+      border-color: rgba(167, 139, 250, 0.42);
+      border-left: 3px solid var(--violet);
+    }
+    .format-card.short {
+      background: linear-gradient(135deg, rgba(91, 184, 245, 0.08), rgba(18, 25, 32, 0.95));
+      border-color: rgba(91, 184, 245, 0.3);
+      border-left: 3px solid var(--sky);
+    }
+    .format-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .format-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--body);
     }
 
-    /* Hook Callout */
+    /* Hook & Metrics */
     .hook-box {
       background: linear-gradient(135deg, rgba(223, 164, 70, 0.11), rgba(18, 25, 32, 0.92));
       border: 1px solid rgba(223, 164, 70, 0.35);
       border-left: 3px solid var(--amber);
       border-radius: 10px;
       padding: 13px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hook-label {
       font-family: var(--font-mono);
@@ -407,13 +473,22 @@
       color: var(--amber);
       margin-bottom: 5px;
     }
-    .hook-text {
-      font-size: 15.5px;
-      line-height: 1.48;
-      font-weight: 500;
-      color: var(--ink);
-      margin: 0;
+    .hook-text { font-size: 15.5px; line-height: 1.48; font-weight: 500; color: var(--ink); margin: 0; }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
     }
+    .metric-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .metric-val { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--ink); }
+    .metric-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
 
     /* Script Mode Switcher */
     .script-toolbar {
@@ -458,7 +533,6 @@
       border-radius: 10px;
       padding: 20px 18px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      position: relative;
       margin-bottom: 14px;
     }
     .paper-head {
@@ -473,14 +547,10 @@
       color: var(--paper-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .paper-prose {
-      font-size: 18px;
-      line-height: 1.68;
-      color: var(--paper-ink);
-      white-space: pre-wrap;
-      margin: 0;
-    }
+    .paper-prose { font-size: 18px; line-height: 1.68; color: var(--paper-ink); white-space: pre-wrap; margin: 0; }
     .el-tag {
       display: inline-block;
       font-family: var(--font-mono);
@@ -493,80 +563,85 @@
       vertical-align: middle;
     }
 
-    /* Prompt Studio Controls */
-    .shot-nav {
-      display: grid;
-      grid-template-columns: 42px 1fr 42px;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .shot-nav select {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 10px 10px;
+    /* V5 Assets Studio Lanes */
+    .readiness-bar {
       background: var(--surface);
-    }
-    .shot-step-btn {
-      appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 9px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .shot-step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .progress-bar-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border-radius: 11px;
+      padding: 12px 14px;
       margin-bottom: 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
+    }
+    .readiness-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
     .progress-track {
-      flex: 1;
+      width: 100%;
       height: 5px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--mint);
-      transition: width 0.2s ease;
-    }
+    .progress-fill { height: 100%; background: var(--mint); transition: width 0.2s ease; }
 
-    .prompt-card {
+    .lane-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .prompt-card-hdr {
+    .lane-card.lane-3d {
+      border-color: rgba(167, 139, 250, 0.42);
+      border-top: 3px solid var(--violet);
+    }
+    .lane-card.lane-flow {
+      border-color: rgba(82, 214, 155, 0.38);
+      border-top: 3px solid var(--mint);
+    }
+    .lane-card.lane-archival {
+      border-color: rgba(91, 184, 245, 0.36);
+      border-top: 3px solid var(--sky);
+    }
+    .lane-card.lane-beats {
+      border-color: rgba(223, 164, 70, 0.35);
+      border-top: 3px solid var(--amber);
+    }
+    .lane-card.lane-muted {
+      border-style: dashed;
+      border-top: 1px dashed var(--border-strong);
+      opacity: 0.88;
+    }
+
+    .lane-hdr {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .prompt-kicker {
+    .lane-title {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--amber);
+      margin: 0;
     }
-    .prompt-kicker.mint { color: var(--mint); }
-    .prompt-kicker.muted { color: var(--muted); }
+    .lane-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 3px 0 0;
+      line-height: 1.4;
+    }
+
     .prompt-body {
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.58;
       color: var(--ink);
       background: var(--bg);
@@ -577,52 +652,80 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .prompt-body.mono { font-family: var(--font-mono); font-size: 12px; color: var(--body); }
+
+    .sub-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+    .sub-box:last-child { margin-bottom: 0; }
+
+    .beat-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .beat-item:last-child { margin-bottom: 0; }
+    .beat-item.mode-3d { border-left: 3px solid var(--violet); }
+    .beat-item.mode-code { border-left: 3px solid var(--sky); }
+    .beat-item.mode-archival { border-left: 3px solid var(--sand); }
+    .beat-item.mode-still { border-left: 3px solid var(--mint); }
+
+    .beat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .beat-title { font-size: 14px; font-weight: 600; color: var(--ink); margin: 4px 0; }
+    .beat-cue { font-size: 12.5px; color: var(--muted); font-style: italic; margin: 0 0 6px; }
+    .beat-plate { font-size: 13px; line-height: 1.5; color: var(--body); margin: 0; }
 
     .clip-check {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 8px;
     }
-    .clip-check.done {
-      border-color: rgba(82, 214, 155, 0.45);
-      background: var(--mint-dim);
-    }
+    .clip-check.done { border-color: rgba(82, 214, 155, 0.45); background: var(--mint-dim); }
     .clip-check input { width: 18px; height: 18px; accent-color: var(--mint); margin: 0; }
 
-    /* Audit Cards */
-    .score-grid {
+    /* Cover Copy Preview */
+    .cover-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: 10px 0 12px;
+      margin-bottom: 10px;
     }
-    .score-box {
+    .cover-field {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 10px;
     }
+    .cover-field.full { grid-column: 1 / -1; }
+    .cover-k { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .cover-v { font-size: 14px; font-weight: 600; color: var(--ink); margin-top: 3px; }
+
+    /* Audit Cards */
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+    .score-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
     .score-box.winner { border-color: rgba(82, 214, 155, 0.5); }
-    .score-num {
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .audit-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      color: var(--body);
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
+    .score-num { font-family: var(--font-mono); font-size: 22px; font-weight: 600; color: var(--ink); }
+    .audit-list { margin: 6px 0 0; padding-left: 18px; color: var(--body); font-size: 13.5px; line-height: 1.55; }
     .audit-list li { margin-bottom: 6px; }
     .num-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .num-chip {
@@ -647,6 +750,14 @@
       background: var(--bg);
       margin-bottom: 6px;
       word-break: break-all;
+    }
+    .prompt-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
     }
 
     /* Raw JSON / General Reader */
@@ -695,10 +806,10 @@
       padding: 10px 14px calc(10px + var(--safe-bottom));
     }
     .dock-inner {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1.45fr;
+      grid-template-columns: 1fr 1.55fr;
       gap: 10px;
     }
 
@@ -714,7 +825,7 @@
     }
     .sheet-modal {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: var(--surface);
       border-top: 1px solid var(--border-strong);
       border-radius: 16px 16px 0 0;
@@ -725,12 +836,7 @@
       from { transform: translateY(28px); opacity: 0.4; }
       to { transform: translateY(0); opacity: 1; }
     }
-    .reason-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 12px 0;
-    }
+    .reason-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
     .reason-chip {
       appearance: none;
       text-align: left;
@@ -743,13 +849,9 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .reason-chip.selected {
-      border-color: var(--ox);
-      background: var(--ox-dim);
-      color: #FFD1CC;
-    }
+    .reason-chip.selected { border-color: var(--ox); background: var(--ox-dim); color: #FFD1CC; }
 
-    /* Toast */
+    /* Toast & Inline Alerts */
     .toast {
       position: fixed;
       left: 50%;
@@ -802,7 +904,7 @@
       <button id="navBackQueue" class="icon-btn hidden" type="button" onclick="showQueueView()">← Queue</button>
       <div class="brand-title">
         <h1 id="topbarTitle">Forensic Desk</h1>
-        <span id="topbarSub" class="brand-sub">Shadow Researcher · V3</span>
+        <span id="topbarSub" class="brand-sub">Off By One · V5 Mixed-Media</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -847,7 +949,7 @@
       <label class="field-label" for="inTopic">Case Title or Question</label>
       <input id="inTopic" type="text" placeholder="e.g., 1992 Irish Lotto Syndicate Buyout">
       <label class="field-label" for="inContext">Angle or Source URLs (Optional)</label>
-      <textarea id="inContext" placeholder="Paste primary links, mechanism notes, or focus..."></textarea>
+      <textarea id="inContext" placeholder="Paste primary links, mechanism notes, or short/long focus..."></textarea>
       <div class="btn-row">
         <button id="btnQueue" class="btn btn-primary" type="button" onclick="submitTopic(false)">Queue</button>
         <button id="btnQueueRun" class="btn" type="button" onclick="submitTopic(true)">Queue & Run</button>
@@ -857,23 +959,37 @@
 
     <!-- ==================== VIEW 1: QUEUE & TRIAGE LIST ==================== -->
     <section id="queueView">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-        <div class="filter-strip" id="filterStrip" style="margin-bottom:0;flex:1;">
-          <button type="button" class="filter-chip active" data-filter="qc">Needs QC</button>
-          <button type="button" class="filter-chip" data-filter="approved">Approved</button>
-          <button type="button" class="filter-chip" data-filter="all">All</button>
-          <button type="button" class="filter-chip" data-filter="general">General</button>
-          <button type="button" class="filter-chip" data-filter="rejected">Rejected</button>
-        </div>
+      <div class="queue-stats" id="queueStats">
+        <div class="stat-pill"><span class="stat-k">Needs QC</span><span class="stat-v" id="stQc">—</span></div>
+        <div class="stat-pill"><span class="stat-k" style="color:var(--violet);">Long-Form</span><span class="stat-v" id="stLong">—</span></div>
+        <div class="stat-pill"><span class="stat-k" style="color:var(--sky);">Short Only</span><span class="stat-v" id="stShort">—</span></div>
+        <div class="stat-pill"><span class="stat-k" style="color:var(--mint);">Approved</span><span class="stat-v" id="stApp">—</span></div>
+      </div>
+
+      <div class="search-bar-row">
+        <input id="queueSearch" type="search" placeholder="Search cases, pillars, IDs..." oninput="renderQueueList()">
+        <button id="btnHydrate" class="icon-btn" type="button" onclick="hydrateUncachedBadges()" title="Load format & 3D tags for uncached cases">Tags</button>
         <button class="icon-btn" type="button" onclick="loadQueue(true)" title="Refresh">↻</button>
       </div>
+
+      <div class="filter-strip" id="filterStrip">
+        <button type="button" class="filter-chip active" data-filter="qc">Needs QC</button>
+        <button type="button" class="filter-chip" data-filter="long">Long-Form</button>
+        <button type="button" class="filter-chip" data-filter="short">Short Only</button>
+        <button type="button" class="filter-chip" data-filter="needs3d">Needs 3D</button>
+        <button type="button" class="filter-chip" data-filter="approved">Approved</button>
+        <button type="button" class="filter-chip" data-filter="all">All</button>
+        <button type="button" class="filter-chip" data-filter="general">General</button>
+        <button type="button" class="filter-chip" data-filter="rejected">Rejected</button>
+      </div>
+
       <div id="listMsg" class="alert-inline hidden" style="margin-bottom:10px;"></div>
       <div id="queueList">
         <div class="empty-state">Loading queue...</div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: VIRAL CASE STUDIO ==================== -->
+    <!-- ==================== VIEW 2: V5 VIRAL CASE STUDIO ==================== -->
     <section id="studioView" class="hidden">
       <div class="studio-header">
         <div id="studioBadges" class="pill-row"></div>
@@ -883,22 +999,26 @@
 
       <nav class="tab-bar" role="tablist">
         <button type="button" class="tab-btn active" data-tab="script" onclick="switchTab('script')">Script</button>
-        <button type="button" class="tab-btn" data-tab="prompts" onclick="switchTab('prompts')">Prompts</button>
+        <button type="button" class="tab-btn" data-tab="assets" onclick="switchTab('assets')">Assets</button>
         <button type="button" class="tab-btn" data-tab="audit" onclick="switchTab('audit')">Audit</button>
         <button type="button" class="tab-btn" data-tab="raw" onclick="switchTab('raw')">Raw</button>
       </nav>
 
-      <!-- TAB 1: SCRIPT -->
+      <!-- TAB 1: SCRIPT & FORMAT VERDICT -->
       <div id="tab-script">
+        <div id="formatVerdictBox" class="format-card hidden"></div>
+
         <div class="hook-box">
           <div class="hook-label">0–3s Scroll-Stopper Hook</div>
           <p id="hookText" class="hook-text">—</p>
         </div>
 
+        <div id="metricsStrip" class="metrics-strip hidden"></div>
+
         <div class="script-toolbar">
           <div class="mode-switch">
             <button id="modePlainBtn" type="button" class="mode-btn active" onclick="setScriptMode('plain')">Plain Read</button>
-            <button id="modeElBtn" type="button" class="mode-btn" onclick="setScriptMode('elevenlabs')">ElevenLabs v4</button>
+            <button id="modeElBtn" type="button" class="mode-btn" onclick="setScriptMode('elevenlabs')">TTS / Phonetic</button>
           </div>
           <button id="btnCopyScript" type="button" class="btn btn-sm btn-primary" onclick="copyActiveScript(this)">Copy Script</button>
         </div>
@@ -917,20 +1037,10 @@
         </div>
       </div>
 
-      <!-- TAB 2: PROMPTS (PHONE ASSET STUDIO) -->
-      <div id="tab-prompts" class="hidden">
-        <div class="progress-bar-wrap">
-          <span id="clipProgressText">0 / 5 CLIPS READY</span>
-          <div class="progress-track"><div id="clipProgressFill" class="progress-fill" style="width:0%;"></div></div>
-        </div>
-
-        <div class="shot-nav">
-          <button id="btnShotPrev" class="shot-step-btn" type="button" onclick="stepShot(-1)">‹</button>
-          <select id="shotSelect" onchange="renderSelectedPrompt()"></select>
-          <button id="btnShotNext" class="shot-step-btn" type="button" onclick="stepShot(1)">›</button>
-        </div>
-
-        <div id="promptStage"></div>
+      <!-- TAB 2: V5 MIXED-MEDIA ASSETS STUDIO -->
+      <div id="tab-assets" class="hidden">
+        <div id="assetReadinessBar" class="readiness-bar"></div>
+        <div id="assetsStage"></div>
       </div>
 
       <!-- TAB 3: AUDIT (PROSECUTOR + DOSSIER) -->
@@ -993,15 +1103,17 @@
         <span style="color:#FF8E82;">Reject Case · Log to TasteFeedback</span>
         <button class="icon-btn" type="button" onclick="closeRejectSheet()">Cancel</button>
       </div>
-      <div style="font-size:12.5px;color:var(--muted);">Spark reads your rejection reason so it stops pitching weak angles.</div>
+      <div style="font-size:12.5px;color:var(--muted);">Spark reads your rejection reason so it stops pitching weak hooks or non-visual cases.</div>
       <div class="reason-grid" id="reasonGrid">
-        <button type="button" class="reason-chip selected" data-reason="Hard English / Too Nerdy">Hard English / Nerdy</button>
-        <button type="button" class="reason-chip" data-reason="Weak Visuals">Weak Visuals</button>
+        <button type="button" class="reason-chip selected" data-reason="Weak Hook / Too Slow">Weak Hook / Slow</button>
+        <button type="button" class="reason-chip" data-reason="Hard English / Too Nerdy">Hard English / Nerdy</button>
+        <button type="button" class="reason-chip" data-reason="No Visual Mechanism">No Visual Mechanism</button>
         <button type="button" class="reason-chip" data-reason="Overdone Topic">Overdone Topic</button>
         <button type="button" class="reason-chip" data-reason="Weak Twist / Payoff">Weak Twist / Payoff</button>
+        <button type="button" class="reason-chip" data-reason="Fact / Source Gap">Fact / Source Gap</button>
       </div>
       <label class="field-label" for="rejectNote">Optional 1-Line Note for Spark</label>
-      <input id="rejectNote" type="text" placeholder="e.g., Too much physics jargon, not enough human story">
+      <input id="rejectNote" type="text" placeholder="e.g., Good trivia, but lacks a clear visual mechanism">
       <div class="btn-row">
         <button id="btnConfirmReject" type="button" class="btn btn-ox-solid" onclick="confirmRejectCase()">Confirm Reject & Ban</button>
       </div>
@@ -1013,15 +1125,17 @@
 
   <script>
     const SR_CFG_KEY = "c4_shadow_research_cfg";
-    const CLIP_PROGRESS_KEY = "c4_clip_progress_v1";
+    const ASSET_PROGRESS_KEY = "c4_v5_asset_progress_v1";
 
     let queueItems = [];
+    let cachedMetaById = {}; // Hydrated from IndexedDB viral_brief_* entries
     let activeFilter = "qc";
     let activePrefix = "";
     let activeBrief = null;
+    let activeNorm = null;
     let activeScriptMode = "plain";
     let activeTab = "script";
-    let selectedRejectReason = "Hard English / Too Nerdy";
+    let selectedRejectReason = "Weak Hook / Too Slow";
     let generalPlainText = "";
     let toastTimer = null;
 
@@ -1066,6 +1180,125 @@
       };
     })();
 
+    /* ==================== V5 SCHEMA NORMALIZER ==================== */
+    function safeJsonParse(raw) {
+      if (!raw) return null;
+      if (typeof raw === "object") return raw;
+      try { return JSON.parse(raw); } catch (e) { return null; }
+    }
+
+    function normalizeBriefV5(b) {
+      if (!b) return null;
+      const bp = safeJsonParse(b.visual_blueprint)
+        || safeJsonParse(b.Flow_Prompts_JSON)
+        || safeJsonParse(b.prod_json_raw)
+        || {};
+
+      const formatTierRaw = b.format_tier || b.formatTier || bp.format_tier || bp.formatTier || "";
+      const formatTier = String(formatTierRaw).toUpperCase().trim(); // "LONG_CANDIDATE" | "SHORT_ONLY" | ""
+      const longFormAngle = b.long_form_angle || b.longFormAngle || bp.long_form_angle || bp.longFormAngle || null;
+
+      const heroRaw = b.blender_3d_hero || bp.blender_3d_hero || null;
+      const blender3d = heroRaw ? {
+        needed: Boolean(heroRaw.needed),
+        beat_id: heroRaw.beat_id || heroRaw.shot || null,
+        reason: heroRaw.reason || "",
+        scene_spec: heroRaw.scene_spec || "",
+        notebook: heroRaw.notebook || "",
+        gpu: heroRaw.gpu || "",
+        samples: heroRaw.samples || null
+      } : null;
+
+      const stillsRaw = b.optional_editorial_stills || bp.optional_editorial_stills || [];
+      const optionalStills = Array.isArray(stillsRaw) ? stillsRaw.map((st, idx) => {
+        if (typeof st === "string") {
+          return { still_id: `still_0${idx + 1}`, only_if_no_archival: true, prompt: st, beat_id: "" };
+        }
+        return {
+          still_id: st.still_id || st.id || `still_0${idx + 1}`,
+          only_if_no_archival: st.only_if_no_archival !== false,
+          beat_id: st.beat_id || "",
+          prompt: st.prompt || st.still_prompt || ""
+        };
+      }).filter(s => s.prompt) : [];
+
+      const archivalRaw = b.archival_queries || bp.archival_queries || [];
+      const archivalQueries = Array.isArray(archivalRaw) ? archivalRaw.map(q => {
+        if (typeof q === "string") return { query: q, source: "wikimedia", purpose: "Archival visual reference" };
+        return {
+          query: q.query || "",
+          source: (q.source || "wikimedia").toLowerCase(),
+          purpose: q.purpose || ""
+        };
+      }).filter(q => q.query) : [];
+
+      const beatsRaw = b.beats || bp.beats || [];
+      const beats = Array.isArray(beatsRaw) ? beatsRaw.map((bt, idx) => {
+        // Supports both V5 editorial beats and frame-based local beats
+        const isFrameBeat = bt.frame !== undefined && !bt.beat_label;
+        return {
+          beat_id: bt.beat_id || `beat_0${idx + 1}`,
+          beat_label: bt.beat_label || bt.subject || `Beat ${idx + 1}`,
+          causal_link: (bt.causal_link || "").toUpperCase(),
+          t_start: bt.t_start ?? null,
+          t_end: bt.t_end ?? null,
+          frame: isFrameBeat ? bt.frame : null,
+          spoken_cue: bt.spoken_cue || bt.takeaway || "",
+          visual_mode: (bt.visual_mode || (bt.camera === "Three.js" ? "BLENDER_3D" : "HYPERFRAMES_CODE")).toUpperCase(),
+          graphic_plate: bt.graphic_plate || bt.change || "",
+          sfx_cue: bt.sfx_cue || bt.sound || "none"
+        };
+      }) : [];
+
+      const coverRaw = b.cover_copy || bp.cover_copy || null;
+      const coverCopy = coverRaw ? {
+        case_year: coverRaw.case_year || b.case_year || "",
+        pillar_tag: coverRaw.pillar_tag || "",
+        line_1: coverRaw.line_1 || coverRaw["LINE 1"] || "",
+        line_2: coverRaw.line_2 || coverRaw["LINE 2"] || "",
+        mechanism: coverRaw.mechanism || coverRaw["ONE-LINE MECHANISM"] || ""
+      } : null;
+
+      const keyMetrics = Array.isArray(b.key_metrics) && b.key_metrics.length
+        ? b.key_metrics
+        : (Array.isArray(bp.key_metrics) ? bp.key_metrics : []);
+
+      const musicPrompt = b.music_prompt || bp.music_prompt || "";
+
+      // Legacy 5-shot Flow rows (only used when V5 beats & blender3d are absent)
+      const legacyShots = Array.isArray(b.shots) && b.shots.length ? b.shots : (Array.isArray(bp.shots) ? bp.shots : []);
+      const isV5 = Boolean(formatTier || blender3d || beats.length || archivalQueries.length || optionalStills.length || coverCopy);
+
+      return {
+        isV5,
+        formatTier,
+        longFormAngle,
+        blender3d,
+        optionalStills,
+        archivalQueries,
+        beats,
+        coverCopy,
+        keyMetrics,
+        musicPrompt,
+        legacyShots
+      };
+    }
+
+    function extractQueueMeta(it) {
+      const v = it.viral || {};
+      const cached = cachedMetaById[it.id] || {};
+      const formatTier = String(v.formatTier || v.format_tier || cached.formatTier || "").toUpperCase();
+      const longFormAngle = v.longFormAngle || v.long_form_angle || cached.longFormAngle || "";
+      const needs3d = (v.needs3dHero !== undefined) ? Boolean(v.needs3dHero)
+        : (v.needs_3d_hero !== undefined) ? Boolean(v.needs_3d_hero)
+        : cached.needs3d;
+      const stillsCount = (v.stillsCount !== undefined) ? Number(v.stillsCount)
+        : (v.optional_stills_count !== undefined) ? Number(v.optional_stills_count)
+        : cached.stillsCount;
+      const hasV5 = Boolean(formatTier || needs3d !== undefined || cached.isV5);
+      return { formatTier, longFormAngle, needs3d, stillsCount, hasV5 };
+    }
+
     /* ==================== CONFIG & API ==================== */
     function getCfg() {
       try { return JSON.parse(localStorage.getItem(SR_CFG_KEY) || "{}"); } catch (e) { return {}; }
@@ -1094,7 +1327,6 @@
       if (cfg.url) document.getElementById("cfgUrl").value = cfg.url;
       if (cfg.secret) document.getElementById("cfgSecret").value = cfg.secret;
 
-      // Filter chips
       document.getElementById("filterStrip").addEventListener("click", (e) => {
         const btn = e.target.closest(".filter-chip");
         if (!btn) return;
@@ -1103,7 +1335,6 @@
         renderQueueList();
       });
 
-      // Pillar prefix chips
       document.getElementById("prefixRow").addEventListener("click", (e) => {
         const btn = e.target.closest(".prefix-chip");
         if (!btn) return;
@@ -1111,7 +1342,6 @@
         document.querySelectorAll(".prefix-chip").forEach(c => c.classList.toggle("active", c === btn));
       });
 
-      // Reject reason chips
       document.getElementById("reasonGrid").addEventListener("click", (e) => {
         const btn = e.target.closest(".reason-chip");
         if (!btn) return;
@@ -1125,15 +1355,13 @@
 
       if (!cfg.url || !cfg.secret) {
         document.getElementById("setupCard").classList.remove("hidden");
-        document.getElementById("queueList").innerHTML = '<div class="empty-state">Connect your Apps Script API in Setup to open the Forensic Desk.</div>';
+        document.getElementById("queueList").innerHTML = '<div class="empty-state">Connect your Apps Script API in Setup to open the V5 Forensic Desk.</div>';
       } else {
         loadQueue(false);
       }
     });
 
-    function toggleSetup() {
-      document.getElementById("setupCard").classList.toggle("hidden");
-    }
+    function toggleSetup() { document.getElementById("setupCard").classList.toggle("hidden"); }
 
     function toggleComposer() {
       document.getElementById("composerCard").classList.toggle("hidden");
@@ -1189,12 +1417,72 @@
       }
     }
 
-    /* ==================== QUEUE LOADING & RENDERING ==================== */
+    /* ==================== QUEUE LOADING & CACHE HYDRATION ==================== */
+    async function hydrateFromIndexedDb() {
+      const viralItems = queueItems.filter(it => it.isViral);
+      await Promise.all(viralItems.map(async (it) => {
+        const cached = await hubCache.get("viral_brief_" + it.id);
+        if (cached) {
+          const norm = normalizeBriefV5(cached);
+          cachedMetaById[it.id] = {
+            isV5: norm.isV5,
+            formatTier: norm.formatTier,
+            longFormAngle: norm.longFormAngle,
+            needs3d: norm.blender3d ? norm.blender3d.needed : undefined,
+            stillsCount: norm.optionalStills.length
+          };
+        }
+      }));
+    }
+
+    async function hydrateUncachedBadges() {
+      const btn = document.getElementById("btnHydrate");
+      const targets = queueItems.filter(it => {
+        if (!it.isViral) return false;
+        const st = (it.status || "").toUpperCase();
+        if (st.startsWith("KILLED_")) return false;
+        const m = extractQueueMeta(it);
+        return !m.formatTier;
+      }).slice(0, 12);
+
+      if (!targets.length) {
+        showToast("All active viral cases already have format tags", "ok");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = `0/${targets.length}`;
+      let done = 0;
+
+      for (const it of targets) {
+        try {
+          const fresh = await srApi({ action: "get_viral_brief", queue_id: it.id });
+          hubCache.set("viral_brief_" + it.id, fresh);
+          const norm = normalizeBriefV5(fresh);
+          cachedMetaById[it.id] = {
+            isV5: norm.isV5,
+            formatTier: norm.formatTier,
+            longFormAngle: norm.longFormAngle,
+            needs3d: norm.blender3d ? norm.blender3d.needed : undefined,
+            stillsCount: norm.optionalStills.length
+          };
+        } catch (e) {}
+        done++;
+        btn.textContent = `${done}/${targets.length}`;
+        renderQueueList();
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Tags";
+      showToast(`Synced V5 format & 3D tags for ${done} cases`, "ok");
+    }
+
     async function loadQueue(forceNetwork) {
       if (!forceNetwork) {
         const cached = await hubCache.get("queue_items");
         if (cached && Array.isArray(cached) && cached.length) {
           queueItems = cached;
+          await hydrateFromIndexedDb();
           renderQueueList();
         }
       }
@@ -1202,40 +1490,76 @@
         const res = await srApi({ action: "list" });
         queueItems = res.items || [];
         hubCache.set("queue_items", queueItems);
+        await hydrateFromIndexedDb();
         document.getElementById("listMsg").classList.add("hidden");
         renderQueueList();
         if (forceNetwork) showToast("Queue synced", "ok");
       } catch (err) {
-        if (!queueItems.length) {
-          document.getElementById("queueList").innerHTML = "";
-        }
+        if (!queueItems.length) document.getElementById("queueList").innerHTML = "";
         showInlineMsg("listMsg", err.message, true);
       }
+    }
+
+    function isItemPendingQc(it) {
+      if (!it.isViral) return false;
+      const dec = (it.viral && it.viral.decision) ? it.viral.decision.toUpperCase() : "PENDING";
+      const st = (it.status || "").toUpperCase();
+      if (dec === "APPROVED" || dec === "REJECTED") return false;
+      if (st === "APPROVED_PRODUCTION" || st === "REJECTED_QC" || st.startsWith("KILLED_")) return false;
+      return true;
     }
 
     function matchesFilter(it) {
       const dec = (it.viral && it.viral.decision) ? it.viral.decision.toUpperCase() : "PENDING";
       const st = (it.status || "").toUpperCase();
+      const meta = extractQueueMeta(it);
+      const q = (document.getElementById("queueSearch").value || "").trim().toLowerCase();
+
+      if (q) {
+        const hay = `${it.id} ${it.topic} ${(it.viral && it.viral.workingTitle) || ""} ${(it.viral && it.viral.pillar) || ""} ${meta.longFormAngle || ""} ${it.notes || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
       if (activeFilter === "all") return true;
       if (activeFilter === "general") return !it.isViral;
       if (activeFilter === "approved") return it.isViral && (dec === "APPROVED" || st === "APPROVED_PRODUCTION");
       if (activeFilter === "rejected") return dec === "REJECTED" || st === "REJECTED_QC" || st.startsWith("KILLED_");
-      // Default "qc": Viral items awaiting review or active in pipeline (excluding rejected/killed/approved)
-      if (activeFilter === "qc") {
-        if (!it.isViral) return false;
-        if (dec === "APPROVED" || dec === "REJECTED") return false;
-        if (st === "APPROVED_PRODUCTION" || st === "REJECTED_QC" || st.startsWith("KILLED_")) return false;
-        return true;
-      }
+      if (activeFilter === "long") return it.isViral && meta.formatTier === "LONG_CANDIDATE" && dec !== "REJECTED" && !st.startsWith("KILLED_");
+      if (activeFilter === "short") return it.isViral && meta.formatTier === "SHORT_ONLY" && dec !== "REJECTED" && !st.startsWith("KILLED_");
+      if (activeFilter === "needs3d") return it.isViral && meta.needs3d === true && dec !== "REJECTED" && !st.startsWith("KILLED_");
+      if (activeFilter === "qc") return isItemPendingQc(it);
       return true;
     }
 
+    function updateQueueStats() {
+      let qc = 0, longCnt = 0, shortCnt = 0, app = 0;
+      queueItems.forEach(it => {
+        if (!it.isViral) return;
+        const dec = (it.viral && it.viral.decision) ? it.viral.decision.toUpperCase() : "PENDING";
+        const st = (it.status || "").toUpperCase();
+        const meta = extractQueueMeta(it);
+        if (isItemPendingQc(it)) qc++;
+        if (dec === "APPROVED" || st === "APPROVED_PRODUCTION") app++;
+        if (dec !== "REJECTED" && !st.startsWith("KILLED_")) {
+          if (meta.formatTier === "LONG_CANDIDATE") longCnt++;
+          if (meta.formatTier === "SHORT_ONLY") shortCnt++;
+        }
+      });
+      document.getElementById("stQc").textContent = qc;
+      document.getElementById("stLong").textContent = longCnt;
+      document.getElementById("stShort").textContent = shortCnt;
+      document.getElementById("stApp").textContent = app;
+    }
+
     function renderQueueList() {
+      updateQueueStats();
       const container = document.getElementById("queueList");
       const filtered = queueItems.filter(matchesFilter);
 
       if (!filtered.length) {
-        const hint = activeFilter === "qc"
+        const hint = (activeFilter === "long" || activeFilter === "short" || activeFilter === "needs3d")
+          ? 'No matching tagged cases cached yet. Tap <strong>Tags</strong> (top right of search) to hydrate V5 format & 3D badges.'
+          : activeFilter === "qc"
           ? 'No pending forensic cases right now. Switch to <strong>All</strong> or <strong>Approved</strong>.'
           : 'No items in this view.';
         container.innerHTML = `<div class="empty-state">${hint}</div>`;
@@ -1245,11 +1569,12 @@
       container.innerHTML = "";
       filtered.forEach(it => {
         const v = it.viral || null;
+        const meta = extractQueueMeta(it);
         const dec = v ? (v.decision || "PENDING").toUpperCase() : "";
         const card = document.createElement("article");
         card.className = "case-card " + (
           dec === "APPROVED" ? "decision-approved" :
-          (dec === "REJECTED" || it.status.startsWith("KILLED_")) ? "decision-rejected" :
+          (dec === "REJECTED" || (it.status || "").startsWith("KILLED_")) ? "decision-rejected" :
           it.isViral ? "decision-pending" : ""
         );
 
@@ -1266,20 +1591,32 @@
 
         const badges = [];
         if (it.isViral) {
+          // Format Tier Badge (Short vs Long)
+          if (meta.formatTier === "LONG_CANDIDATE") {
+            badges.push(`<span class="tag tag-violet">LONG-FORM + SHORT</span>`);
+          } else if (meta.formatTier === "SHORT_ONLY") {
+            badges.push(`<span class="tag tag-sky">SHORT ONLY</span>`);
+          }
+
+          // Pillar & Decision
           const pillar = (v && v.pillar) ? v.pillar.replace(/_/g, " ") : "FORENSIC";
           badges.push(`<span class="tag">${esc(pillar)}</span>`);
           if (dec === "APPROVED") badges.push(`<span class="tag tag-mint">APPROVED</span>`);
           else if (dec === "REJECTED") badges.push(`<span class="tag tag-ox">REJECTED</span>`);
-          else if (it.status.startsWith("KILLED_")) badges.push(`<span class="tag tag-ox">${esc(it.status.replace("KILLED_", "KILL: "))}</span>`);
+          else if ((it.status || "").startsWith("KILLED_")) badges.push(`<span class="tag tag-ox">${esc(it.status.replace("KILLED_", "KILL: "))}</span>`);
           else if (v && v.stage === "READY_FOR_QC") badges.push(`<span class="tag tag-amber">READY FOR QC</span>`);
           else badges.push(`<span class="tag">${esc((v && v.stage) || it.status)}</span>`);
 
           if (v && v.finalScore) badges.push(`<span class="tag">${v.finalScore}/10</span>`);
-          if (v && v.readabilityGrade) {
-            const gCls = v.readabilityGrade <= 7.5 ? "tag-mint" : v.readabilityGrade <= 8.5 ? "tag-amber" : "tag-ox";
-            badges.push(`<span class="tag ${gCls}">G ${v.readabilityGrade}</span>`);
+
+          // V5 Asset Differentiator Badge (3D Hero vs Optional Stills vs Pure Auto)
+          if (meta.needs3d === true) {
+            badges.push(`<span class="tag tag-violet">3D PROP</span>`);
+          } else if (meta.stillsCount > 0) {
+            badges.push(`<span class="tag tag-mint">${meta.stillsCount} FLOW STILL${meta.stillsCount > 1 ? "S" : ""}</span>`);
+          } else if (meta.hasV5) {
+            badges.push(`<span class="tag tag-mint">AUTO MIX</span>`);
           }
-          if (v && v.hasFlowPrompts) badges.push(`<span class="tag tag-mint">5 SHOTS</span>`);
         } else {
           const stCls = it.status === "DONE" ? "tag-mint" : it.status === "ERROR" ? "tag-ox" : "tag-amber";
           badges.push(`<span class="tag ${stCls}">${esc(it.status)}</span>`);
@@ -1293,8 +1630,12 @@
             <button type="button" class="del-x" title="Archive">✕</button>
           </div>
           <div class="case-title ${it.isViral ? "" : "general"}">${esc(cleanTitle || it.topic)}</div>
+          ${meta.formatTier === "LONG_CANDIDATE" && meta.longFormAngle
+            ? `<div class="case-angle"><strong style="color:var(--violet);font-family:var(--font-mono);font-size:10px;letter-spacing:0.05em;">DOC ANGLE · </strong>${esc(meta.longFormAngle)}</div>`
+            : ""}
           <div class="case-meta">
             <span>${esc(timeStr)}</span>
+            ${v && v.readabilityGrade ? `<span>· Grade ${v.readabilityGrade}</span>` : ""}
             ${it.notes ? `<span>· ${esc(it.notes.slice(0, 72))}</span>` : ""}
           </div>
         `;
@@ -1323,6 +1664,7 @@
     /* ==================== VIEW SWITCHING ==================== */
     function showQueueView() {
       activeBrief = null;
+      activeNorm = null;
       document.getElementById("queueView").classList.remove("hidden");
       document.getElementById("studioView").classList.add("hidden");
       document.getElementById("generalView").classList.add("hidden");
@@ -1332,7 +1674,7 @@
       document.getElementById("navBackQueue").classList.add("hidden");
       document.getElementById("btnToggleNew").classList.remove("hidden");
       document.getElementById("topbarTitle").textContent = "Forensic Desk";
-      document.getElementById("topbarSub").textContent = "Shadow Researcher · V3";
+      document.getElementById("topbarSub").textContent = "Off By One · V5 Mixed-Media";
       renderQueueList();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -1350,7 +1692,7 @@
       document.getElementById("btnToggleNew").classList.add("hidden");
 
       document.getElementById("topbarTitle").textContent = listItem.id;
-      document.getElementById("topbarSub").textContent = "CASE STUDIO";
+      document.getElementById("topbarSub").textContent = "V5 CASE STUDIO";
       document.getElementById("studioTitle").textContent = (listItem.viral && listItem.viral.workingTitle) || listItem.topic;
       document.getElementById("paperProse").textContent = "Loading case brief...";
       switchTab("script");
@@ -1360,18 +1702,25 @@
       const cached = await hubCache.get(cacheKey);
       if (cached) {
         activeBrief = cached;
-        renderViralStudio(cached);
+        activeNorm = normalizeBriefV5(cached);
+        renderViralStudio(cached, activeNorm);
       }
 
       try {
         const fresh = await srApi({ action: "get_viral_brief", queue_id: listItem.id });
         activeBrief = fresh;
+        activeNorm = normalizeBriefV5(fresh);
         hubCache.set(cacheKey, fresh);
-        renderViralStudio(fresh);
+        cachedMetaById[listItem.id] = {
+          isV5: activeNorm.isV5,
+          formatTier: activeNorm.formatTier,
+          longFormAngle: activeNorm.longFormAngle,
+          needs3d: activeNorm.blender3d ? activeNorm.blender3d.needed : undefined,
+          stillsCount: activeNorm.optionalStills.length
+        };
+        renderViralStudio(fresh, activeNorm);
       } catch (err) {
-        if (!cached) {
-          document.getElementById("paperProse").textContent = "Could not load case: " + err.message;
-        }
+        if (!cached) document.getElementById("paperProse").textContent = "Could not load case: " + err.message;
         showToast(err.message, "err");
       }
     }
@@ -1382,18 +1731,19 @@
       try {
         const fresh = await srApi({ action: "get_viral_brief", queue_id: activeBrief.queue_id });
         activeBrief = fresh;
+        activeNorm = normalizeBriefV5(fresh);
         hubCache.set("viral_brief_" + fresh.queue_id, fresh);
-        renderViralStudio(fresh);
+        renderViralStudio(fresh, activeNorm);
         showToast("Updated", "ok");
       } catch (err) {
         showToast(err.message, "err");
       }
     }
 
-    function renderViralStudio(b) {
+    function renderViralStudio(b, norm) {
       document.getElementById("studioTitle").textContent = b.working_title || b.queue_id;
 
-      // Triage Badges
+      // Top Triage Badges
       const gradeCls = b.readability_grade <= 7.5 ? "tag-mint" : b.readability_grade <= 8.5 ? "tag-amber" : "tag-ox";
       const lintCount = (b.lint_flags || []).length;
       const dec = (b.decision || "PENDING").toUpperCase();
@@ -1403,11 +1753,27 @@
         ? '<span class="tag tag-ox">✕ REJECTED</span>'
         : '<span class="tag tag-amber">PENDING QC</span>';
 
+      const formatTag = norm.formatTier === "LONG_CANDIDATE"
+        ? '<span class="tag tag-violet">LONG-FORM CANDIDATE</span>'
+        : norm.formatTier === "SHORT_ONLY"
+        ? '<span class="tag tag-sky">SHORT-FORM ONLY</span>'
+        : '<span class="tag">LEGACY FORMAT</span>';
+
+      const assetTag = norm.blender3d && norm.blender3d.needed
+        ? '<span class="tag tag-violet">1 BLENDER 3D HERO</span>'
+        : norm.optionalStills.length
+        ? `<span class="tag tag-mint">${norm.optionalStills.length} OPT. FLOW STILL${norm.optionalStills.length > 1 ? "S" : ""}</span>`
+        : norm.isV5
+        ? '<span class="tag tag-mint">0 MANUAL CLIPS</span>'
+        : '';
+
       document.getElementById("studioBadges").innerHTML = [
+        formatTag,
         `<span class="tag">${esc((b.pillar || "FORENSIC").replace(/_/g, " "))}</span>`,
         `<span class="tag">${b.final_score || 0}/10</span>`,
         `<span class="tag">~${b.est_seconds || 0}S</span>`,
-        b.readability_grade ? `<span class="tag ${gradeCls}">GRADE ${b.readability_grade}</span>` : "",
+        b.readability_grade ? `<span class="tag ${gradeCls}">G ${b.readability_grade}</span>` : "",
+        assetTag,
         lintCount ? `<span class="tag tag-ox">${lintCount} FLAG${lintCount > 1 ? "S" : ""}</span>` : `<span class="tag tag-mint">CLEAN</span>`,
         decTag
       ].filter(Boolean).join("");
@@ -1418,13 +1784,62 @@
       // Producer Dock State
       const btnApp = document.getElementById("btnDockApprove");
       const btnRej = document.getElementById("btnDockReject");
-      btnApp.textContent = dec === "APPROVED" ? "✓ Approved (Re-Stage)" : "✓ Approve & Stage";
+      btnApp.textContent = dec === "APPROVED" ? "✓ Staged (Re-Stage)" : "✓ Approve & Stage";
       btnRej.textContent = dec === "REJECTED" ? "✕ Rejected (Edit)" : "✕ Reject";
 
-      // TAB 1: SCRIPT
+      // TAB 1: FORMAT SCOPE CARD (SHORT vs LONG)
+      const fmtBox = document.getElementById("formatVerdictBox");
+      fmtBox.classList.remove("hidden", "long", "short");
+      if (norm.formatTier === "LONG_CANDIDATE") {
+        fmtBox.classList.add("long");
+        fmtBox.innerHTML = `
+          <div class="format-hdr">
+            <span class="tag tag-violet">SHORT + LONG-FORM CANDIDATE</span>
+            <span class="tag">SHORT TEST (~${b.est_seconds || 48}S) → 10–14 MIN DOC</span>
+          </div>
+          <p class="format-desc">
+            <strong style="color:var(--ink);">Long-Form Expansion Angle:</strong>
+            ${esc(norm.longFormAngle || "Strong multi-act story suitable for a 10–14 minute landscape documentary after testing retention as a Short.")}
+          </p>
+        `;
+      } else if (norm.formatTier === "SHORT_ONLY") {
+        fmtBox.classList.add("short");
+        fmtBox.innerHTML = `
+          <div class="format-hdr">
+            <span class="tag tag-sky">SHORT-FORM ONLY (9:16 REEL / SHORT)</span>
+            <span class="tag">~${b.est_seconds || 48}S · ${b.word_count || 0} WORDS</span>
+          </div>
+          <p class="format-desc">
+            Best kept as a tight single-reveal Short/Reel. Not recommended for 10-minute long-form expansion.
+          </p>
+        `;
+      } else {
+        fmtBox.innerHTML = `
+          <div class="format-hdr">
+            <span class="tag">FORMAT UNTAGGED (PRE-V5 ROW)</span>
+            <span class="tag">~${b.est_seconds || 48}S · ${b.word_count || 0} WORDS</span>
+          </div>
+          <p class="format-desc">Generated before V5 added Short vs. Long classification. Treat as a 9:16 Short unless you re-polish under V5.</p>
+        `;
+      }
+
+      // Hook & Key Metrics
       document.getElementById("hookText").textContent = b.hook || "(No hook generated yet)";
+      const mStrip = document.getElementById("metricsStrip");
+      if (norm.keyMetrics.length) {
+        mStrip.classList.remove("hidden");
+        mStrip.innerHTML = norm.keyMetrics.map(m => `
+          <div class="metric-cell">
+            <div class="metric-val">${esc(m.value || "—")}</div>
+            <div class="metric-lbl">${esc(m.label || "")}</div>
+          </div>
+        `).join("");
+      } else {
+        mStrip.classList.add("hidden");
+      }
+
       const hasEl = Boolean(b.elevenlabs_script && b.elevenlabs_script.trim());
-      document.getElementById("modeElBtn").textContent = hasEl ? "ElevenLabs v4" : "ElevenLabs (N/A)";
+      document.getElementById("modeElBtn").textContent = hasEl ? "TTS / Phonetic" : "TTS (N/A)";
       if (!hasEl && activeScriptMode === "elevenlabs") activeScriptMode = "plain";
       renderScriptPaper();
 
@@ -1436,8 +1851,8 @@
         lintBox.classList.add("hidden");
       }
 
-      // TAB 2: PROMPTS DROPDOWN
-      populatePromptDropdown(b);
+      // TAB 2: V5 ASSETS STUDIO
+      renderAssetsTab(b, norm);
 
       // TAB 3: AUDIT
       renderAuditTab(b);
@@ -1451,7 +1866,7 @@
 
     function switchTab(name) {
       activeTab = name;
-      ["script", "prompts", "audit", "raw"].forEach(t => {
+      ["script", "assets", "audit", "raw"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1461,7 +1876,7 @@
 
     function setScriptMode(mode) {
       if (mode === "elevenlabs" && activeBrief && !activeBrief.elevenlabs_script) {
-        showToast("No ElevenLabs v4 script on this older row — runs after 4 AM Spark", "");
+        showToast("No phonetic TTS script on this row — Algenib will read the Plain Read script", "");
         return;
       }
       activeScriptMode = mode;
@@ -1478,7 +1893,7 @@
         : (activeBrief.polished_script || "");
 
       document.getElementById("paperModeLabel").textContent =
-        activeScriptMode === "elevenlabs" ? "ELEVENLABS V4 [AUDIO TAGS]" : "PLAIN GLOBAL ENGLISH";
+        activeScriptMode === "elevenlabs" ? "TTS PHONETIC / PAUSE SCRIPT" : "PLAIN GLOBAL ENGLISH";
       document.getElementById("paperWordStats").textContent =
         `${activeBrief.word_count || 0} WORDS · ~${activeBrief.est_seconds || 0}S`;
 
@@ -1498,175 +1913,409 @@
       copyTextValue(text, btn);
     }
 
-    /* ==================== PROMPTS TAB & DROPDOWN ==================== */
-    function getClipProgressMap() {
-      try { return JSON.parse(localStorage.getItem(CLIP_PROGRESS_KEY) || "{}"); } catch (e) { return {}; }
+    /* ==================== V5 ASSETS STUDIO ==================== */
+    function getAssetProgressMap() {
+      try { return JSON.parse(localStorage.getItem(ASSET_PROGRESS_KEY) || "{}"); } catch (e) { return {}; }
     }
 
-    function toggleClipDone(queueId, shotId, checked) {
-      const map = getClipProgressMap();
+    function toggleAssetDone(queueId, key, checked) {
+      const map = getAssetProgressMap();
       if (!map[queueId]) map[queueId] = {};
-      map[queueId][shotId] = checked;
-      localStorage.setItem(CLIP_PROGRESS_KEY, JSON.stringify(map));
-      updateClipProgressBar();
-      renderSelectedPrompt();
+      map[queueId][key] = checked;
+      localStorage.setItem(ASSET_PROGRESS_KEY, JSON.stringify(map));
+      if (activeBrief && activeNorm) renderAssetsTab(activeBrief, activeNorm);
     }
 
-    function updateClipProgressBar() {
-      if (!activeBrief) return;
-      const shots = activeBrief.shots || [];
-      const total = shots.length || 5;
-      const doneMap = getClipProgressMap()[activeBrief.queue_id] || {};
-      const done = shots.filter(s => doneMap[s.shot_id]).length;
-      document.getElementById("clipProgressText").textContent = `${done} / ${total} CLIPS READY`;
-      document.getElementById("clipProgressFill").style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`;
+    function buildFullAssetPackText(b, norm) {
+      const lines = [
+        `=== ${b.working_title || b.queue_id} (${norm.formatTier || "SHORT"}) ===`
+      ];
+      if (norm.longFormAngle) lines.push(`LONG-FORM ANGLE: ${norm.longFormAngle}`);
+      lines.push("");
+
+      if (norm.blender3d && norm.blender3d.needed) {
+        lines.push(`[BLENDER 3D HERO — COLAB T4 | BEAT: ${norm.blender3d.beat_id || "TBD"}]`);
+        lines.push(`WHY: ${norm.blender3d.reason}`);
+        lines.push(`SCENE SPEC:\n${norm.blender3d.scene_spec}`);
+        lines.push("");
+      } else {
+        lines.push(`[BLENDER 3D HERO]: NOT NEEDED — ${(norm.blender3d && norm.blender3d.reason) || "Pure 2D/archival build."}\n`);
+      }
+
+      if (norm.optionalStills.length) {
+        lines.push(`[OPTIONAL GOOGLE FLOW STILLS (${norm.optionalStills.length}) — FALLBACK ONLY IF NO ARCHIVAL]`);
+        norm.optionalStills.forEach((st, i) => {
+          lines.push(`STILL 0${i + 1} (${st.still_id}): ${st.prompt}`);
+        });
+        lines.push("");
+      } else {
+        lines.push(`[OPTIONAL GOOGLE FLOW STILLS]: 0 REQUIRED (Do not open Google Flow).\n`);
+      }
+
+      if (norm.archivalQueries.length) {
+        lines.push(`[ARCHIVAL QUERIES — fetch_archival.py]`);
+        norm.archivalQueries.forEach(q => {
+          lines.push(`python pipelines\\fetch_archival.py search "${q.query}" --source ${q.source} --type image --limit 3  # ${q.purpose}`);
+        });
+        lines.push("");
+      }
+
+      if (norm.beats.length) {
+        lines.push(`[5-BEAT MIXED-MEDIA BLUEPRINT]`);
+        norm.beats.forEach((bt, i) => {
+          const t = bt.frame !== null ? `f${bt.frame}` : `${bt.t_start ?? "?"}-${bt.t_end ?? "?"}s`;
+          lines.push(`0${i + 1}. ${bt.beat_label} [${bt.causal_link || "BEAT"} | ${bt.visual_mode} | ${t}] — ${bt.graphic_plate} (SFX: ${bt.sfx_cue})`);
+        });
+        lines.push("");
+      }
+
+      if (norm.coverCopy) {
+        lines.push(`[3:4 COVER COPY — BRAND KIT V3]`);
+        lines.push(`YEAR: ${norm.coverCopy.case_year} | PILLAR: ${norm.coverCopy.pillar_tag}`);
+        lines.push(`LINE 1: ${norm.coverCopy.line_1}`);
+        lines.push(`LINE 2: ${norm.coverCopy.line_2}`);
+        lines.push(`MECHANISM: ${norm.coverCopy.mechanism}\n`);
+      }
+
+      if (norm.musicPrompt) {
+        lines.push(`[MUSIC UNDERSCORE — -25 dB BED]\n${norm.musicPrompt}`);
+      }
+      return lines.join("\n");
     }
 
-    function populatePromptDropdown(b) {
-      const sel = document.getElementById("shotSelect");
-      const prevVal = sel.value;
-      const shots = b.shots || [];
-      const opts = [];
+    function renderAssetsTab(b, norm) {
+      const doneMap = getAssetProgressMap()[b.queue_id] || {};
+      const needs3d = Boolean(norm.blender3d && norm.blender3d.needed);
+      const stillsCount = norm.optionalStills.length;
 
-      shots.forEach((s, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
-        opts.push(`<option value="shot:${idx}">Shot ${num} · ${esc(s.beat_label || s.shot_id)}</option>`);
-      });
-      if (b.music_prompt) {
-        opts.push(`<option value="music">Music Brief · Gemini Underscore</option>`);
+      // Compute manual asset readiness checklist
+      const requiredKeys = [];
+      if (needs3d) requiredKeys.push("blender_3d_hero");
+      norm.optionalStills.forEach(s => requiredKeys.push("still_" + s.still_id));
+
+      const completedCount = requiredKeys.filter(k => doneMap[k]).length;
+      const pct = requiredKeys.length ? Math.round((completedCount / requiredKeys.length) * 100) : 100;
+
+      const summaryPills = [
+        needs3d
+          ? '<span class="tag tag-violet">1 BLENDER 3D PROP (COLAB T4)</span>'
+          : '<span class="tag">0 3D PROPS</span>',
+        stillsCount > 0
+          ? `<span class="tag tag-mint">${stillsCount} OPT. GOOGLE FLOW STILL${stillsCount > 1 ? "S" : ""}</span>`
+          : '<span class="tag">0 FLOW STILLS</span>',
+        `<span class="tag tag-sky">${norm.archivalQueries.length} ARCHIVAL QUERIES</span>`,
+        `<span class="tag tag-amber">${norm.beats.length} MIXED-MEDIA BEATS</span>`
+      ];
+
+      document.getElementById("assetReadinessBar").innerHTML = `
+        <div class="readiness-top">
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:600;color:${requiredKeys.length === 0 || completedCount === requiredKeys.length ? "var(--mint)" : "var(--amber)"};">
+            ${requiredKeys.length === 0
+              ? "✓ ZERO MANUAL ASSETS NEEDED — AUTO ARCHIVAL + HYPERFRAMES"
+              : `${completedCount} / ${requiredKeys.length} OPTIONAL MANUAL ASSETS READY`}
+          </div>
+          <button type="button" class="btn btn-sm" id="btnCopyFullV5Pack">Copy Full Pack</button>
+        </div>
+        <div class="pill-row" style="margin-bottom:9px;">${summaryPills.join("")}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      `;
+      document.getElementById("btnCopyFullV5Pack").onclick = function() {
+        copyTextValue(buildFullAssetPackText(b, norm), this);
+      };
+
+      const stage = document.getElementById("assetsStage");
+      const sections = [];
+
+      /* ===== LANE 1: BLENDER 3D PROP / HERO SPEC (COLAB T4) ===== */
+      if (needs3d) {
+        const is3dDone = Boolean(doneMap["blender_3d_hero"]);
+        const specText = norm.blender3d.scene_spec || "(No scene_spec text — inspect Raw tab)";
+        sections.push(`
+          <section class="lane-card lane-3d">
+            <div class="lane-hdr">
+              <div>
+                <h3 class="lane-title" style="color:var(--violet);">1. Blender 3D Prop / Hero Spec</h3>
+                <p class="lane-sub">Run in Google Colab T4 (Blender 4.5.17 LTS) → Pull via <code>ob1 3d-pull</code>. <strong>Not for Google Flow.</strong></p>
+              </div>
+              <div class="pill-row">
+                <span class="tag tag-violet">COLAB T4 · 3D</span>
+                ${norm.blender3d.beat_id ? `<span class="tag">${esc(norm.blender3d.beat_id.toUpperCase())}</span>` : ""}
+              </div>
+            </div>
+            ${norm.blender3d.reason ? `<div style="font-size:13px;line-height:1.5;color:var(--body);margin-bottom:10px;"><strong style="color:var(--ink);">Why 3D:</strong> ${esc(norm.blender3d.reason)}</div>` : ""}
+            <div class="prompt-body">${esc(specText)}</div>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn btn-violet" id="btnCopy3dSpec">Copy 3D Prop Spec</button>
+              <button type="button" class="btn btn-sm" id="btnCopy3dPull">Copy ob1 3d-pull</button>
+            </div>
+            <label class="clip-check ${is3dDone ? "done" : ""}">
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink);">Mark 3D Render Pulled to assets/clips/clean/</div>
+                <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">Safe bounds: x < 910px · y = 260–1180px · OptiX + OIDN</div>
+              </div>
+              <input type="checkbox" id="chk3dDone" ${is3dDone ? "checked" : ""}>
+            </label>
+          </section>
+        `);
+      } else {
+        sections.push(`
+          <section class="lane-card lane-muted">
+            <div class="lane-hdr" style="margin-bottom:4px;">
+              <h3 class="lane-title" style="color:var(--muted);">1. Blender 3D Prop / Hero Spec</h3>
+              <span class="tag tag-mint">SKIP COLAB T4 · NOT NEEDED</span>
+            </div>
+            <div style="font-size:13px;line-height:1.5;color:var(--body);">
+              ${esc((norm.blender3d && norm.blender3d.reason) || "2D HyperFrames diagrams and real archival cutouts tell this case faster than a 3D render.")}
+            </div>
+          </section>
+        `);
       }
-      if (shots.length) {
-        opts.push(`<option value="batch">All ${shots.length} Shots · Batch Pack</option>`);
+
+      /* ===== LANE 2: OPTIONAL GOOGLE FLOW STILLS (MAX 1–2) ===== */
+      if (stillsCount > 0) {
+        const stillCards = norm.optionalStills.map((st, idx) => {
+          const k = "still_" + st.still_id;
+          const isDone = Boolean(doneMap[k]);
+          return `
+            <div class="sub-box">
+              <div class="lane-hdr" style="margin-bottom:8px;">
+                <span class="tag tag-mint">OPTIONAL FLOW STILL ${idx + 1} OF ${stillsCount} · ${esc(st.still_id.toUpperCase())}</span>
+                <span class="tag tag-amber">${st.only_if_no_archival ? "ONLY IF NO ARCHIVAL FOUND" : "STATIC 9:16 STILL"}</span>
+              </div>
+              <div class="prompt-body" style="margin-bottom:8px;">${esc(st.prompt)}</div>
+              <button type="button" class="btn btn-mint btn-copy-still" data-idx="${idx}" style="width:100%;">Copy Flow Still Prompt</button>
+              <label class="clip-check ${isDone ? "done" : ""}">
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:var(--ink);">Saved ${esc(st.still_id)} to assets/stills/</div>
+                  <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">Static Nano Banana 3 / Google Flow image only (no Veo clip)</div>
+                </div>
+                <input type="checkbox" class="chk-still-done" data-key="${escAttr(k)}" ${isDone ? "checked" : ""}>
+              </label>
+            </div>
+          `;
+        }).join("");
+
+        sections.push(`
+          <section class="lane-card lane-flow">
+            <div class="lane-hdr">
+              <div>
+                <h3 class="lane-title" style="color:var(--mint);">2. Optional Google Flow Stills (Max 1–2)</h3>
+                <p class="lane-sub">Fallback static 9:16 editorial stills only when real public-domain photos don't exist. <strong>No Veo video loops.</strong></p>
+              </div>
+              <span class="tag tag-mint">GOOGLE FLOW · STATIC</span>
+            </div>
+            ${stillCards}
+          </section>
+        `);
+      } else {
+        sections.push(`
+          <section class="lane-card lane-muted">
+            <div class="lane-hdr" style="margin-bottom:4px;">
+              <h3 class="lane-title" style="color:var(--muted);">2. Optional Google Flow Stills</h3>
+              <span class="tag tag-mint">0 REQUIRED · DO NOT OPEN FLOW</span>
+            </div>
+            <div style="font-size:13px;line-height:1.5;color:var(--body);">
+              Pure V5 mixed-media build (real archival cutouts + HyperFrames code). Zero Google Flow prompts needed for this case.
+            </div>
+          </section>
+        `);
       }
-      if (!opts.length) {
-        opts.push(`<option value="empty">No Flow prompts yet</option>`);
+
+      /* ===== LANE 3: ARCHIVAL MEDIA QUERIES (fetch_archival.py) ===== */
+      if (norm.archivalQueries.length) {
+        const qItems = norm.archivalQueries.map((q, idx) => {
+          const cmd = `python pipelines\\fetch_archival.py search "${q.query.replace(/"/g, "")}" --source ${q.source} --type image --limit 3`;
+          return `
+            <div class="sub-box">
+              <div class="lane-hdr" style="margin-bottom:6px;">
+                <span style="font-size:13.5px;font-weight:600;color:var(--ink);">${esc(q.query)}</span>
+                <span class="tag tag-sky">${esc(q.source)}</span>
+              </div>
+              ${q.purpose ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">${esc(q.purpose)}</div>` : ""}
+              <div class="prompt-body mono" style="padding:8px 10px;margin-bottom:8px;">${esc(cmd)}</div>
+              <div class="btn-row" style="margin-top:0;">
+                <button type="button" class="btn btn-sm btn-sky btn-copy-arch-cmd" data-idx="${idx}">Copy fetch_archival Cmd</button>
+                <button type="button" class="btn btn-sm btn-copy-arch-q" data-idx="${idx}">Copy Query</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        sections.push(`
+          <section class="lane-card lane-archival">
+            <div class="lane-hdr">
+              <div>
+                <h3 class="lane-title" style="color:var(--sky);">3. Public-Domain Archival Queries</h3>
+                <p class="lane-sub">Astra runs <code>fetch_archival.py</code> automatically, or copy any command below to test locally.</p>
+              </div>
+              <span class="tag tag-sky">PD / CC0</span>
+            </div>
+            ${qItems}
+          </section>
+        `);
       }
 
-      sel.innerHTML = opts.join("");
-      if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
-        sel.value = prevVal;
+      /* ===== LANE 4: 5-BEAT MIXED-MEDIA BLUEPRINT ===== */
+      if (norm.beats.length) {
+        const beatCards = norm.beats.map((bt, idx) => {
+          const mode = bt.visual_mode;
+          const modeCls = mode.includes("3D") ? "mode-3d"
+            : mode.includes("ARCHIVAL") ? "mode-archival"
+            : mode.includes("STILL") ? "mode-still"
+            : "mode-code";
+          const modeTagCls = mode.includes("3D") ? "tag-violet"
+            : mode.includes("ARCHIVAL") ? "tag-sand"
+            : mode.includes("STILL") ? "tag-mint"
+            : "tag-sky";
+          const modeLabel = mode.replace(/_/g, " ");
+          const timeLabel = bt.frame !== null
+            ? `FRAME ${bt.frame}`
+            : (bt.t_start !== null && bt.t_end !== null ? `${bt.t_start}s – ${bt.t_end}s` : `BEAT 0${idx + 1}`);
+
+          return `
+            <div class="beat-item ${modeCls}">
+              <div class="beat-head">
+                <div class="pill-row">
+                  <span class="tag tag-amber">0${idx + 1} · ${esc(timeLabel)}</span>
+                  ${bt.causal_link ? `<span class="tag">${esc(bt.causal_link)}</span>` : ""}
+                  <span class="tag ${modeTagCls}">${esc(modeLabel)}</span>
+                </div>
+                <span class="tag">SFX: ${esc(bt.sfx_cue)}</span>
+              </div>
+              <div class="beat-title">${esc(bt.beat_label)}</div>
+              ${bt.spoken_cue ? `<p class="beat-cue">"${esc(bt.spoken_cue)}..."</p>` : ""}
+              <p class="beat-plate">${esc(bt.graphic_plate || "—")}</p>
+            </div>
+          `;
+        }).join("");
+
+        sections.push(`
+          <section class="lane-card lane-beats">
+            <div class="lane-hdr">
+              <div>
+                <h3 class="lane-title" style="color:var(--amber);">4. Beat-by-Beat Mixed-Media Blueprint</h3>
+                <p class="lane-sub">Color legend: <span style="color:var(--sky);">Code</span> · <span style="color:var(--sand);">Archival</span> · <span style="color:var(--violet);">Blender 3D</span></p>
+              </div>
+              <span class="tag tag-amber">${norm.beats.length} BEATS</span>
+            </div>
+            ${beatCards}
+          </section>
+        `);
       }
-      updateClipProgressBar();
-      renderSelectedPrompt();
-    }
 
-    function stepShot(delta) {
-      const sel = document.getElementById("shotSelect");
-      const nextIdx = sel.selectedIndex + delta;
-      if (nextIdx >= 0 && nextIdx < sel.options.length) {
-        sel.selectedIndex = nextIdx;
-        renderSelectedPrompt();
-      }
-    }
-
-    function renderSelectedPrompt() {
-      if (!activeBrief) return;
-      const sel = document.getElementById("shotSelect");
-      const stage = document.getElementById("promptStage");
-      const val = sel.value;
-
-      document.getElementById("btnShotPrev").disabled = sel.selectedIndex <= 0;
-      document.getElementById("btnShotNext").disabled = sel.selectedIndex >= sel.options.length - 1;
-
-      if (val === "empty") {
-        stage.innerHTML = `<div class="empty-state">No Flow prompts stored on this case yet. New cases polished by the 4:00 AM V3 Spark schedule automatically include 5 documentary still + Veo prompts.</div>`;
-        return;
+      /* ===== LANE 5: 3:4 COVER COPY (BRAND KIT V3) & MUSIC ===== */
+      if (norm.coverCopy) {
+        const cc = norm.coverCopy;
+        sections.push(`
+          <section class="lane-card">
+            <div class="lane-hdr">
+              <div>
+                <h3 class="lane-title" style="color:var(--sand);">5. 3:4 Cover Copy (Brand Kit V3)</h3>
+                <p class="lane-sub">Paste straight into <code>brand/offbyone_brand_kit_v3.html</code> → Asset 03.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="btnCopyCoverAll">Copy Cover Block</button>
+            </div>
+            <div class="cover-grid">
+              <div class="cover-field"><div class="cover-k">Case Year</div><div class="cover-v">${esc(cc.case_year || "—")}</div></div>
+              <div class="cover-field"><div class="cover-k">Pillar Tag</div><div class="cover-v">${esc(cc.pillar_tag || "—")}</div></div>
+              <div class="cover-field"><div class="cover-k">Line 1 (Serif)</div><div class="cover-v">${esc(cc.line_1 || "—")}</div></div>
+              <div class="cover-field"><div class="cover-k">Line 2 (Condensed)</div><div class="cover-v">${esc(cc.line_2 || "—")}</div></div>
+              <div class="cover-field full"><div class="cover-k">1-Line Mechanism</div><div class="cover-v">${esc(cc.mechanism || "—")}</div></div>
+            </div>
+          </section>
+        `);
       }
 
-      if (val === "music") {
-        stage.innerHTML = `
-          <div class="prompt-card">
-            <div class="prompt-card-hdr">
-              <span class="prompt-kicker mint">Gemini Music · 60s Drum-Free Underscore</span>
+      if (norm.musicPrompt) {
+        sections.push(`
+          <section class="lane-card">
+            <div class="lane-hdr">
+              <div>
+                <h3 class="lane-title" style="color:var(--mint);">6. Music Brief · 60s Drum-Free Underscore</h3>
+                <p class="lane-sub">Mixed at -25 dB with -4 dB voice pocket & 0.65s pre-twist dip.</p>
+              </div>
               <span class="tag">-25 dB BED</span>
             </div>
-            <div class="prompt-body">${esc(activeBrief.music_prompt)}</div>
+            <div class="prompt-body">${esc(norm.musicPrompt)}</div>
             <button type="button" class="btn btn-mint" style="width:100%;" id="btnCopyMusic">Copy Music Prompt</button>
-          </div>
-        `;
-        document.getElementById("btnCopyMusic").onclick = function() { copyTextValue(activeBrief.music_prompt, this); };
-        return;
+          </section>
+        `);
       }
 
-      if (val === "batch") {
-        const batchText = (activeBrief.shots || []).map((s, i) => [
-          `=== SHOT 0${i + 1}: ${s.beat_label} (${s.t_start ?? "?"}-${s.t_end ?? "?"}s) ===`,
-          `SPOKEN CUE: ${s.spoken_cue || "-"}`,
-          `NANO BANANA 3 (9:16 STILL):\n${s.still_prompt || "-"}`,
-          `VEO (IMAGE-TO-VIDEO MOTION):\n${s.veo_motion_prompt || "-"}`,
-          `HYPERFRAMES GRAPHIC: ${s.graphic_plate || "-"} | SFX: ${s.sfx_cue || "none"}`
-        ].join("\n")).join("\n\n");
-
-        stage.innerHTML = `
-          <div class="prompt-card">
-            <div class="prompt-card-hdr">
-              <span class="prompt-kicker">Full Episode Prompt Pack (${activeBrief.shots.length} Shots)</span>
-              <button type="button" class="btn btn-sm btn-primary" id="btnCopyBatch">Copy All</button>
+      /* ===== QUARANTINED LEGACY V3/V4 5-SHOT FALLBACK ===== */
+      if (!norm.isV5 && norm.legacyShots.length) {
+        const legacyHtml = norm.legacyShots.map((s, i) => `
+          <div class="sub-box">
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="tag">SHOT 0${i + 1}</span>
+              <span class="tag">${esc(s.beat_label || s.shot_id || "")}</span>
             </div>
-            <pre class="raw-code">${esc(batchText)}</pre>
+            <div style="font-size:12.5px;color:var(--body);margin-bottom:6px;"><strong>Graphic Plate:</strong> ${esc(s.graphic_plate || "—")}</div>
+            <div style="font-size:12px;color:var(--muted);"><strong>Legacy Still Prompt:</strong> ${esc(s.still_prompt || "—")}</div>
           </div>
-        `;
-        document.getElementById("btnCopyBatch").onclick = function() { copyTextValue(batchText, this); };
-        return;
+        `).join("");
+
+        sections.push(`
+          <details class="panel">
+            <summary style="cursor:pointer;font-family:var(--font-mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:0.08em;">
+              Legacy V3/V4 5-Shot Flow Row (${norm.legacyShots.length} shots — Retired Format)
+            </summary>
+            <div style="margin-top:10px;">${legacyHtml}</div>
+          </details>
+        `);
       }
 
-      // Single Shot View
-      const idx = Number(val.split(":")[1] || 0);
-      const s = (activeBrief.shots || [])[idx];
-      if (!s) return;
+      stage.innerHTML = sections.join("");
 
-      const doneMap = getClipProgressMap()[activeBrief.queue_id] || {};
-      const isDone = Boolean(doneMap[s.shot_id]);
-      const timeRange = (s.t_start !== null && s.t_end !== null) ? `${s.t_start}s – ${s.t_end}s` : `Shot ${idx + 1}`;
+      // Bind dynamic event handlers safely
+      if (needs3d) {
+        document.getElementById("btnCopy3dSpec").onclick = function() {
+          copyTextValue(norm.blender3d.scene_spec || "", this);
+        };
+        document.getElementById("btnCopy3dPull").onclick = function() {
+          copyTextValue("ob1 3d-pull", this);
+        };
+        document.getElementById("chk3dDone").onchange = function() {
+          toggleAssetDone(b.queue_id, "blender_3d_hero", this.checked);
+        };
+      }
 
-      stage.innerHTML = `
-        <div class="pill-row" style="margin-bottom:10px;">
-          <span class="tag tag-amber">${esc(s.shot_id.toUpperCase())}</span>
-          <span class="tag">${esc(timeRange)}</span>
-          <span class="tag">SFX: ${esc(s.sfx_cue || "none")}</span>
-        </div>
+      stage.querySelectorAll(".btn-copy-still").forEach(btn => {
+        btn.onclick = function() {
+          const st = norm.optionalStills[Number(this.dataset.idx)];
+          copyTextValue((st && st.prompt) || "", this);
+        };
+      });
+      stage.querySelectorAll(".chk-still-done").forEach(chk => {
+        chk.onchange = function() { toggleAssetDone(b.queue_id, this.dataset.key, this.checked); };
+      });
 
-        ${s.spoken_cue ? `<div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Cue: <em style="color:var(--ink);">"${esc(s.spoken_cue)}..."</em></div>` : ""}
+      stage.querySelectorAll(".btn-copy-arch-cmd").forEach(btn => {
+        btn.onclick = function() {
+          const q = norm.archivalQueries[Number(this.dataset.idx)];
+          const cmd = `python pipelines\\fetch_archival.py search "${q.query.replace(/"/g, "")}" --source ${q.source} --type image --limit 3`;
+          copyTextValue(cmd, this);
+        };
+      });
+      stage.querySelectorAll(".btn-copy-arch-q").forEach(btn => {
+        btn.onclick = function() {
+          const q = norm.archivalQueries[Number(this.dataset.idx)];
+          copyTextValue(q.query, this);
+        };
+      });
 
-        <div class="prompt-card">
-          <div class="prompt-card-hdr">
-            <span class="prompt-kicker">1. Nano Banana 3 · 9:16 Still Frame</span>
-            <span class="tag">PORTRAIT</span>
-          </div>
-          <div class="prompt-body">${esc(s.still_prompt || "(No still prompt on this legacy row)")}</div>
-          <button type="button" class="btn btn-primary" style="width:100%;" id="btnCopyStill">Copy Still Prompt</button>
-        </div>
+      const btnCover = document.getElementById("btnCopyCoverAll");
+      if (btnCover && norm.coverCopy) {
+        btnCover.onclick = function() {
+          const cc = norm.coverCopy;
+          copyTextValue(`YEAR: ${cc.case_year}\nPILLAR: ${cc.pillar_tag}\nLINE 1: ${cc.line_1}\nLINE 2: ${cc.line_2}\nMECHANISM: ${cc.mechanism}`, this);
+        };
+      }
 
-        <div class="prompt-card">
-          <div class="prompt-card-hdr">
-            <span class="prompt-kicker mint">2. Veo · Image-to-Video Motion</span>
-            <span class="tag">LOCKED LENS</span>
-          </div>
-          <div class="prompt-body">${esc(s.veo_motion_prompt || "Slow restrained documentary push-in, subtle natural atmospheric motion, locked camera.")}</div>
-          <button type="button" class="btn btn-mint" style="width:100%;" id="btnCopyVeo">Copy Veo Motion Prompt</button>
-        </div>
-
-        <div class="prompt-card" style="padding:12px 14px;">
-          <div class="prompt-kicker muted" style="margin-bottom:5px;">Companion HyperFrames Graphic Plate</div>
-          <div style="font-size:13.5px;line-height:1.5;color:var(--body);">${esc(s.graphic_plate || "—")}</div>
-        </div>
-
-        <label class="clip-check ${isDone ? "done" : ""}">
-          <div>
-            <div style="font-size:13.5px;font-weight:600;color:var(--ink);">Mark ${esc(s.shot_id)}.mp4 Generated</div>
-            <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">Saved locally on this device</div>
-          </div>
-          <input type="checkbox" id="chkClipDone" ${isDone ? "checked" : ""}>
-        </label>
-      `;
-
-      document.getElementById("btnCopyStill").onclick = function() { copyTextValue(s.still_prompt || "", this); };
-      document.getElementById("btnCopyVeo").onclick = function() {
-        copyTextValue(s.veo_motion_prompt || "Slow restrained documentary push-in, subtle natural atmospheric motion, locked camera.", this);
-      };
-      document.getElementById("chkClipDone").onchange = function() {
-        toggleClipDone(activeBrief.queue_id, s.shot_id, this.checked);
-      };
+      const btnMusic = document.getElementById("btnCopyMusic");
+      if (btnMusic) {
+        btnMusic.onclick = function() { copyTextValue(norm.musicPrompt, this); };
+      }
     }
 
     /* ==================== AUDIT TAB (PROSECUTOR + DOSSIER) ==================== */
@@ -1681,6 +2330,7 @@
             <span>Prosecutor Ruling</span>
             <span class="tag tag-mint">WINNER: ${esc(p.winner || "N/A")} · ${esc(p.action || "")}</span>
           </div>
+          ${(p.score_x !== undefined || p.score_y !== undefined) ? `
           <div class="score-grid">
             <div class="score-box ${p.winner === "X" ? "winner" : ""}">
               <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">DRAFT X (GEMINI)</div>
@@ -1690,7 +2340,7 @@
               <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">DRAFT Y (GPT-OSS)</div>
               <div class="score-num">${p.score_y ?? "—"}<span style="font-size:12px;color:var(--muted);">/10</span></div>
             </div>
-          </div>
+          </div>` : ""}
           ${p.reason ? `<p style="font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 10px;">${esc(p.reason)}</p>` : ""}
           ${fixes.length ? `<div class="prompt-kicker" style="margin-top:8px;">Fixes Applied</div><ul class="audit-list">${fixes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
           ${viols.length ? `<div class="prompt-kicker" style="color:#FF8E82;margin-top:10px;">Fact Violations Caught</div><ul class="audit-list">${viols.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -1733,28 +2383,28 @@
       if (!activeBrief) return;
       const btn = document.getElementById("btnDockApprove");
       btn.disabled = true;
-      btn.textContent = "Staging to Drive...";
+      btn.textContent = "Staging to Drive Inbox...";
 
       try {
         const res = await srApi({
           action: "set_viral_decision",
           queue_id: activeBrief.queue_id,
           decision: "APPROVED",
-          reason_tag: "Approved in Command Hub",
+          reason_tag: "Approved in Command Hub V5",
           note: ""
         });
         activeBrief.decision = "APPROVED";
         activeBrief.reject_reason = "";
         hubCache.set("viral_brief_" + activeBrief.queue_id, activeBrief);
         syncLocalQueueDecision(activeBrief.queue_id, "APPROVED", "APPROVED_PRODUCTION");
-        renderViralStudio(activeBrief);
+        renderViralStudio(activeBrief, activeNorm);
 
         if (res.inbox_url) {
-          showToast(`Approved & staged (${res.case_slug}) · <a href="${escAttr(res.inbox_url)}" target="_blank" rel="noopener">Open Drive Inbox ↗</a>`, "ok", 5500);
+          showToast(`Staged (${res.case_slug}) — Watcher auto-preps with 0 clips · <a href="${escAttr(res.inbox_url)}" target="_blank" rel="noopener">Drive Inbox ↗</a>`, "ok", 6000);
         } else {
-          showToast("Approved & logged to TasteFeedback", "ok", 3200);
+          showToast("Approved & staged — Watcher auto-preps with zero Flow clips", "ok", 3600);
         }
-        switchTab("prompts");
+        switchTab("assets");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
         showToast(err.message, "err", 4000);
@@ -1812,7 +2462,7 @@
       }
     }
 
-    /* ==================== GENERAL RESEARCH READER (BACKWARD COMPAT) ==================== */
+    /* ==================== GENERAL RESEARCH READER ==================== */
     async function openGeneralReader(topic, docUrl) {
       document.getElementById("queueView").classList.add("hidden");
       document.getElementById("studioView").classList.add("hidden");
@@ -1930,20 +2580,11 @@
 
     function esc(s) {
       const a = String.fromCharCode(38);
-      const map = {
-        [a]: a + "amp;",
-        "<": a + "lt;",
-        ">": a + "gt;",
-        '"': a + "quot;",
-        "'": a + "#39;"
-      };
+      const map = { [a]: a + "amp;", "<": a + "lt;", ">": a + "gt;", '"': a + "quot;", "'": a + "#39;" };
       return String(s || "").replace(/[&<>"']/g, c => map[c]);
     }
 
-
-    function escAttr(s) {
-      return esc(s).replace(/javascript:/gi, "");
-    }
+    function escAttr(s) { return esc(s).replace(/javascript:/gi, ""); }
   </script>
 </body>
 </html>
